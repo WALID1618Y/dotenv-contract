@@ -1,0 +1,48 @@
+export {
+  parseDotenv,
+  formatDotenvValue,
+  type EnvEntry,
+  type ParseDiagnostic,
+  type ParsedEnv,
+} from "./parser.ts";
+
+export {
+  env,
+  defineContract,
+  validateEnv,
+  assertValidEnv,
+  parseContractJson,
+  parseDurationMs,
+  type AnyEnvFieldSpec,
+  type CommonFieldOptions,
+  type EnvContract,
+  type EnvContractShape,
+  type EnvFieldSpec,
+  type FieldKind,
+  type InferContract,
+  type InferField,
+  type JsonContractEntry,
+  type JsonFieldOptions,
+  type NumberFieldOptions,
+  type StringFieldOptions,
+  type UrlFieldOptions,
+  type ValidateOptions,
+  type ValidationFailure,
+  type ValidationIssue,
+  type ValidationResult,
+  type ValidationSuccess,
+} from "./schema.ts";
+
+export {
+  checkParity,
+  auditExampleFile,
+  generateExample,
+  detectPotentialSecret,
+  createRedactor,
+  type ExampleAuditFinding,
+  type ExampleAuditReport,
+  type ParityFinding,
+  type ParityOptions,
+  type ParityReport,
+  type SecretPatternMatch,
+} from "./audit.ts";

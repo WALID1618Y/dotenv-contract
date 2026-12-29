@@ -1,0 +1,57 @@
+{
+  "name": "dotenv-contract",
+  "version": "0.1.0",
+  "description": "Zero-dependency .env parser, typed contract validator, drift checker, and secret-leak auditor for Node.js and TypeScript.",
+  "keywords": [
+    "dotenv",
+    "env",
+    "environment",
+    "validation",
+    "typescript",
+    "cli",
+    "security",
+    "secrets",
+    "ci"
+  ],
+  "homepage": "https://github.com/WALID1618Y/dotenv-contract#readme",
+  "bugs": {
+    "url": "https://github.com/WALID1618Y/dotenv-contract/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WALID1618Y/dotenv-contract.git"
+  },
+  "license": "MIT",
+  "author": "WALID1618Y",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "dotenv-contract": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "clean": "node -e \"import('node:fs').then(fs => { fs.rmSync('dist', { recursive: true, force: true }); fs.rmSync('.tmp-test', { recursive: true, force: true }); })\"",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "tsc -p tsconfig.json && tsc -p tsconfig.test.json && node --test \".tmp-test/test/*.test.js\"",
+    "prepublishOnly": "npm run clean && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "typescript": "^5.7.3"
+  }
+}
