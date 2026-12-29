@@ -1,0 +1,19 @@
+name: Feature Request
+description: Propose a new field validator, CLI output format, or audit rule
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the use case where current dotenv-contract behavior falls short.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed API or CLI behavior
+      description: Example TypeScript API, JSON contract rule, or CLI flags.
+    validations:
+      required: false

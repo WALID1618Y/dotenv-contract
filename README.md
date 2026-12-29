@@ -1,14 +1,20 @@
 # dotenv-contract
 
+[![CI](https://github.com/WALID1618Y/dotenv-contract/actions/workflows/ci.yml/badge.svg)](https://github.com/WALID1618Y/dotenv-contract/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/dotenv-contract)](https://www.npmjs.com/package/dotenv-contract)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
+
 Zero-dependency `.env` parser, typed contract validator, `.env` ↔ `.env.example` drift checker, and leaked-secret auditor for Node.js (`>=20`) and TypeScript.
 
-## Features
+## Why `dotenv-contract`?
 
-- **Strict typed schema inference (`InferContract<T>`):** Validate `string`, `number`, `integer`, `port`, `boolean`, `url` (with protocol allowlist), `email`, `json`, `enum`, and `duration` (`30s`, `5m`, `2h`) with zero runtime dependencies.
-- **Line-aware `.env` parser:** Handles `export KEY=VALUE`, inline comments, escape sequences, multiline quoted strings, and reports duplicate keys or unterminated quotes with exact line numbers.
-- **Drift & secret auditing:** Compare `.env` against `.env.example` for missing/empty/extra keys, generate safe `.env.example` templates from a contract, and catch accidental tokens (`ghp_...`, `sk_live_...`, `AKIA...`, `sk-ant-...`, JWTs, PEM keys) committed into `.env.example`.
-- **Secret-safe reporting & redaction:** Validation errors never echo secret values, and `createRedactor()` masks sensitive values in logs.
-- **CLI for local & CI:** Supports `text`, `json`, and `github` (`::error file=...,line=...::`) annotations.
+- **Zero runtime dependencies** — small tarball (~23 kB unpacked library + types), works anywhere Node `>=20` runs.
+- **Full TypeScript inference (`InferContract<T>`)** — validate `string`, `number`, `integer`, `port`, `boolean`, `url` (with protocol allowlist), `email`, `json`, `enum`, and `duration` (`30s`, `5m`, `2h`).
+- **Catch real `.env.example` leaks before push** — detects accidental tokens (`ghp_...`, `github_pat_...`, `sk_live_...`, `AKIA...`, `sk-ant-...`, Slack tokens, JWTs, PEM keys) committed in template files.
+- **Drift checks & generator** — verify `.env` parity against `.env.example`, or generate a clean `.env.example` from `env.contract.json`.
+- **Secret-safe by default** — validation errors never echo secret values, and `createRedactor()` masks secrets in logs.
+- **CI-native output** — outputs human text, JSON, or GitHub Actions annotations (`--format github`).
 
 ## Installation
 
@@ -60,6 +66,15 @@ npx dotenv-contract audit-example --example .env.example
 npx dotenv-contract generate --contract env.contract.json --out .env.example
 ```
 
+## GitHub Actions CI Integration
+
+Guard `.env.example` on every pull request in 4 lines:
+
+```yaml
+- name: Audit .env.example for leaked secrets & syntax errors
+  run: npx --yes dotenv-contract audit-example --example .env.example --format github
+```
+
 ## `env.contract.json` Example
 
 ```json
@@ -78,6 +93,10 @@ npx dotenv-contract generate --contract env.contract.json --out .env.example
   }
 }
 ```
+
+## Contributing
+
+Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) or open a [Bug Report](.github/ISSUE_TEMPLATE/bug_report.yml) / [Feature Request](.github/ISSUE_TEMPLATE/feature_request.yml).
 
 ## License
 
