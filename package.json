@@ -33,7 +33,7 @@
     }
   },
   "bin": {
-    "dotenv-contract": "./dist/cli.js"
+    "dotenv-contract": "dist/cli.js"
   },
   "files": [
     "dist",
