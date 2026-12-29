@@ -47,7 +47,7 @@
     "clean": "node -e \"import('node:fs').then(fs => { fs.rmSync('dist', { recursive: true, force: true }); fs.rmSync('.tmp-test', { recursive: true, force: true }); })\"",
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.test.json --noEmit",
-    "test": "tsc -p tsconfig.json && tsc -p tsconfig.test.json && node --test \".tmp-test/test/*.test.js\"",
+    "test": "tsc -p tsconfig.json && tsc -p tsconfig.test.json && node --test .tmp-test/test/audit.test.js .tmp-test/test/cli.test.js .tmp-test/test/parser.test.js .tmp-test/test/schema.test.js",
     "prepublishOnly": "npm run clean && npm test"
   },
   "devDependencies": {
